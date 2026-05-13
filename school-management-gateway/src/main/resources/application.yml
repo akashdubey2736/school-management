@@ -1,0 +1,49 @@
+server:
+    port:9090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: student-service
+          uri: lb://STUDENT-SERVICE
+          predicates:
+            - Path=/api/students,/api/students/**
+          filters:
+            - StripPrefix=1
+        - id: staff-service
+          uri: lb://STAFF-SERVICE
+          predicates:
+            - Path=/api/staff/**
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    serviceUrl:
+            defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+
+logging:
+    level:
+        org.springframework.cloud.gateway: DEBUG
+        reactor.netty.http.server: DEBUG
+        org.springframework.web: DEBUG
+
+management:
+    endpoints:
+      web:
+        exposure:
+          include: health,info,gateway,httptrace
+    endpoint:
+        health:
+          show-details: always
+        httptrace:
+            enabled: true

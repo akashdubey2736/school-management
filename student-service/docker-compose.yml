@@ -1,0 +1,22 @@
+ services:
+  app:
+    build: .
+    ports:
+      - '8080:8080'
+    networks:
+      - s-network
+  mysql:
+    image: 'mysql:8.0.43'
+    environment:
+      - MYSQL_USER=test
+      - MYSQL_PASSWORD=test
+      - MYSQL_DATABASE=TESTDB
+      - MYSQL_ROOT_PASSWORD=root123
+    ports:
+      - '5432:5432'
+    networks:
+      - s-network
+
+ networks: 
+       s-network:
+           driver: bridge

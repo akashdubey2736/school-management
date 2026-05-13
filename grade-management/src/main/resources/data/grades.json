@@ -1,0 +1,21 @@
+[
+    {
+        "grade":1,
+        "mandatorySubject1":"English",
+        "mandatorySubject2":"French",
+        "mandatorySubject3":"Dictation",
+        "mandatorySubject4":"Hygiene",
+        "optionalSubject1":["Poem","Play"],
+        "optionalSubject2":["Swimming","Dancing"]
+    },
+    {
+        "grade":2,
+        "mandatorySubject1":"English",
+        "mandatorySubject2":"French",
+        "mandatorySubject3":"Maths",
+        "mandatorySubject4":"Hygiene",
+        "optionalSubject1":["Poem","Play","Story"],
+        "optionalSubject2":["Swimming","Dancing","Judo"]
+    }
+    
+]
